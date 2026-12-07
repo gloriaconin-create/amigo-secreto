@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14251f">
+<title>Amigo Secreto 🎁</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #14251f;
+  --card: #20372e;
+  --gold: #d9b978;
+  --gold-light: #f1dfb7;
+  --cream: #fffaf0;
+  --muted: #b8c5bb;
+  --red: #a94e49;
+  --green: #789b7c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #315344 0%, transparent 55%),
+    var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin: 15px 0 30px;
+}
+
+.ornament {
+  font-size: 37px;
+  margin-bottom: 14px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 10vw, 43px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 13px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 23px 0;
+  color: var(--gold);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #607468;
+  opacity: .5;
+}
+
+.panel {
+  background: rgba(32,55,46,.93);
+  border: 1px solid rgba(217,185,120,.28);
+  border-radius: 20px;
+  padding: 25px 22px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.panel-description {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 23px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+select, input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #52685c;
+  background: #172b23;
+  border-radius: 10px;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 19px;
+}
+
+select:focus, input:focus {
+  border-color: var(--gold);
+}
+
+select option {
+  background: #172b23;
+}
+
+input[type="password"] {
+  letter-spacing: 5px;
+  font-size: 19px;
+  text-align: center;
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #263329;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  margin-top: 12px;
+}
+
+.btn-secondary:hover {
+  background: rgba(217,185,120,.1);
+  color: white;
+}
+
+.error {
+  color: #ffaaa3;
+  background: rgba(169,78,73,.15);
+  border: 1px solid rgba(255,130,120,.25);
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 14px;
+  display: none;
+  line-height: 1.5;
+}
+
+.result {
+  display: none;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.result.show {
+  display: block;
+  animation: reveal .8s ease both;
+}
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(.96);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.result-card {
+  border: 1px solid var(--gold);
+  background: linear-gradient(145deg,#304c3d,#1a3026);
+  border-radius: 16px;
+  padding: 26px 18px;
+  margin-top: 16px;
+}
+
+.result-label {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.result-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  color: var(--gold-light);
+  margin: 13px 0;
+  overflow-wrap: anywhere;
+}
+
+.result-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gift-box {
+  margin-top: 15px;
+  border-top: 1px solid rgba(217,185,120,.3);
+  padding-top: 18px;
+}
+
+.gift-title {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.gift-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.wishes-empty {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.form-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  background: rgba(217,185,120,.1);
+  border: 1px solid rgba(217,185,120,.5);
+  color: var(--gold-light);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 18px;
+  transition: .2s;
+}
+
+.form-link:hover {
+  background: rgba(217,185,120,.2);
+}
+
+.form-link small {
+  display: block;
+  font-weight: 400;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.admin-link {
+  background: none;
+  border: none;
+  color: #82958a;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 26px;
+  color: #8da094;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.admin-panel {
+  display: none;
+  margin-top: 18px;
+}
+
+.admin-panel.show {
+  display: block;
+  animation: reveal .5s ease both;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #172b23;
+  border: 1px solid #42594c;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 9px;
+}
+
+.admin-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.admin-pin {
+  display: block;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.copy-btn {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  background: rgba(217,185,120,.15);
+}
+
+.admin-warning {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:380px) {
+  body { padding: 18px 12px; }
+  .panel { padding: 21px 16px; }
+  .admin-item { padding: 9px; }
+  .copy-btn { padding: 8px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div class="ornament">🎄 ✨ 🎁</div>
+    <div class="eyebrow">Una sorpresa especial</div>
+    <h1>Amigo <span>Secreto</span></h1>
+    <p class="subtitle">
+      La magia de regalar está en sorprender.<br>
+      Descubre a quién te toca alegrarle la Navidad.
+    </p>
+  </header>
+
+  <div class="divider">✦</div>
+
+  <section class="panel">
+
+    <div id="participantSection">
+
+      <h2 class="panel-title">¿Quién eres?</h2>
+      <p class="panel-description">
+        Selecciona tu nombre e ingresa el código PIN
+        que recibiste por privado.
+      </p>
+
+      <label for="participant">Tu nombre</label>
+
+      <select id="participant">
+        <option value="">Selecciona tu nombre</option>
+      </select>
+
+      <label for="pin">Tu código secreto</label>
+
+      <input
+        type="password"
+        id="pin"
+        inputmode="numeric"
+        maxlength="4"
+        pattern="[0-9]{4}"
+        placeholder="••••"
+        autocomplete="off"
+      >
+
+      <button class="btn" id="revealBtn">
+        DESCUBRIR MI AMIGO SECRETO ✨
+      </button>
+
+      <div class="error" id="error"></div>
+
+      <div class="result" id="result">
+
+        <div style="font-size:35px;margin:12px 0">🎉 🎁 🎉</div>
+
+        <p class="result-label">Tu amigo secreto es...</p>
+
+        <div class="result-card">
+
+          <div class="result-name" id="friendName"></div>
+
+          <p class="result-note">
+            ¡Ahora tienes una misión especial!
+            Haz que esta persona tenga una Navidad inolvidable.
+          </p>
+
+          <div class="gift-box">
+            <div class="gift-title">💝 SU LISTA DE DESEOS</div>
+            <div class="gift-text" id="giftText"></div>
+          </div>
+
+        </div>
+
+        <p class="result-note" style="margin-top:15px">
+          🤫 Recuerda mantener el secreto hasta el momento indicado.
+        </p>
+
+      </div>
+
+      <a
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="form-link"
+        id="wishLink"
+      >
+        📝 COMPLETAR MI LISTA DE DESEOS
+        <small>Cuéntanos qué regalo te gustaría recibir</small>
+      </a>
+
+    </div>
+
+    <div id="adminLogin" class="hidden">
+
+      <h2 class="panel-title">Acceso organizadora</h2>
+
+      <p class="panel-description">
+        Esta sección está reservada para la organización.
+      </p>
+
+      <label for="adminPassword">Contraseña maestra</label>
+
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Ingresa tu contraseña"
+        autocomplete="off"
+      >
+
+      <button class="btn" id="adminBtn">
+        INGRESAR AL PANEL
+      </button>
+
+      <div class="error" id="adminError"></div>
+
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+
+      <h2 class="panel-title">Panel de organización 🎄</h2>
+
+      <p class="panel-description">
+        Lista privada de participantes y sus respectivos PIN.
+      </p>
+
+      <p class="admin-warning">
+        Esta lista no muestra las asignaciones del sorteo.
+        Copia cada mensaje y envía el PIN correspondiente por WhatsApp.
+      </p>
+
+      <div id="adminList"></div>
+
+      <button class="btn btn-secondary" id="adminLogout">
+        CERRAR SESIÓN
+      </button>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <button class="admin-link" id="organizerLink">
+      Soy la organizadora
+    </button>
+    <br>
+    Hecho con cariño ❤️ para una Navidad especial.
+  </footer>
+
+</main>
+
+<script>
+
+/* =====================================================
+   1. CONFIGURACIÓN PERSONALIZABLE
+   ===================================================== */
+
+// Pega aquí el enlace de tu Google Forms.
+const URL_FORMULARIO_DESEOS = "PEGA_AQUI_TU_ENLACE";
+
+// Contraseña del panel de organizadora.
+const ADMIN_PASS = "yanet2026";
+
+// Lista de deseos.
+// La clave debe coincidir exactamente con el nombre
+// de la persona que escribió el deseo.
+
+const LISTA_DESEOS = {
+  "David": "Pega aquí el regalo que desea David.",
+  "Fernando": "Pega aquí el regalo que desea Fernando.",
+  "Geraldine": "Pega aquí el regalo que desea Geraldine.",
+  "Gilbert": "Pega aquí el regalo que desea Gilbert.",
+  "Luis": "Pega aquí el regalo que desea Luis.",
+  "Luy": "Pega aquí el regalo que desea Luy.",
+  "Nector": "Pega aquí el regalo que desea Nector.",
+  "Rubi": "Pega aquí el regalo que desea Rubi.",
+  "Yanet": "Pega aquí el regalo que desea Yanet."
+};
+
+
+/* =====================================================
+   2. DATOS INTERNOS CODIFICADOS
+   ===================================================== */
+
+// Datos codificados en Base64 UTF-8.
+// Contienen las asignaciones y los PIN individuales.
+//
+// IMPORTANTE:
+// Base64 es codificación, no cifrado. No proporciona
+// protección real frente a quien inspeccione el archivo.
+
+const DATOS_CODIFICADOS =
+"eyJhc2lnbmFjaW9uZXMiOnsiRGF2aWQiOiJHZXJhbGRpbmUiLCJHZXJhbGRpbmUiOiJSdWJpIiwiUnViaSI6IkZlcm5hbmRvIiwiRmVybmFuZG8iOiJMdWlzIiwiTHVpcyI6IllhbmV0IiwiWWFuZXQiOiJMdXkiLCJMdXkiOiJHaWxiZXJ0IiwiR2lsYmVydCI6Ik5lY3RvciIsIk5lY3RvciI6IkRhdmlkIn0sInBpbmVzIjp7IkRhdmlkIjoiNDgyMSIsIkZlcm5hbmRvIjoiNzMxNiIsIkdlcmFsZGluZSI6IjIwNTkiLCJHaWxiZXJ0IjoiODY0MiIsIkx1aXMiOiIzMTk3IiwiTHV5IjoiNTUwOCIsIk5lY3RvciI6Ijk0NjMiLCJSdWJpIjoiMTI3NCIsIllhbmV0IjoiNjgzNSJ9fQ==";
+
+const PARTICIPANTES = [
+  "David",
+  "Fernando",
+  "Geraldine",
+  "Gilbert",
+  "Luis",
+  "Luy",
+  "Nector",
+  "Rubi",
+  "Yanet"
+];
+
+function decodificarDatos(base64) {
+  const bytes = Uint8Array.from(
+    atob(base64),
+    c => c.charCodeAt(0)
+  );
+
+  return JSON.parse(
+    new TextDecoder("utf-8").decode(bytes)
+  );
+}
+
+const DATOS = decodificarDatos(DATOS_CODIFICADOS);
+
+const ASIGNACIONES = DATOS.asignaciones;
+const PINES = DATOS.pines;
+
+
+/* =====================================================
+   3. VALIDACIÓN DEL SORTEO
+   ===================================================== */
+
+// Comprueba que todos participen una sola vez,
+// que nadie se asigne a sí mismo y que exista un único
+// ciclo que incluya a los nueve participantes.
+
+function validarSorteo() {
+
+  if (Object.keys(ASIGNACIONES).length !== PARTICIPANTES.length) {
+    throw new Error("Cantidad incorrecta de asignaciones.");
+  }
+
+  const destinos = Object.values(ASIGNACIONES);
+
+  if (new Set(destinos).size !== PARTICIPANTES.length) {
+    throw new Error("Hay destinatarios repetidos.");
+  }
+
+  for (const nombre of PARTICIPANTES) {
+    if (!ASIGNACIONES[nombre] || ASIGNACIONES[nombre] === nombre) {
+      throw new Error("Sorteo inválido.");
+    }
+
+    if (!PARTICIPANTES.includes(ASIGNACIONES[nombre])) {
+      throw new Error("Participante desconocido.");
+    }
+  }
+
+  let actual = PARTICIPANTES[0];
+  const visitados = new Set();
+
+  while (!visitados.has(actual)) {
+    visitados.add(actual);
+    actual = ASIGNACIONES[actual];
+  }
+
+  if (
+    actual !== PARTICIPANTES[0] ||
+    visitados.size !== PARTICIPANTES.length
+  ) {
+    throw new Error("El sorteo no forma un ciclo único.");
+  }
+
+  for (const nombre of PARTICIPANTES) {
+    if (!/^\d{4}$/.test(PINES[nombre])) {
+      throw new Error("PIN inválido.");
+    }
+  }
+
+  if (new Set(Object.values(PINES)).size !== PARTICIPANTES.length) {
+    throw new Error("Existen PIN duplicados.");
+  }
+}
+
+validarSorteo();
+
+
+/* =====================================================
+   4. ELEMENTOS DE LA INTERFAZ
+   ===================================================== */
+
+const participant = document.getElementById("participant");
+const pin = document.getElementById("pin");
+const revealBtn = document.getElementById("revealBtn");
+const error = document.getElementById("error");
+const result = document.getElementById("result");
+const friendName = document.getElementById("friendName");
+const giftText = document.getElementById("giftText");
+const wishLink = document.getElementById("wishLink");
+
+const participantSection =
+  document.getElementById("participantSection");
+
+const adminLogin =
+  document.getElementById("adminLogin");
+
+const adminPanel =
+  document.getElementById("adminPanel");
+
+const adminPassword =
+  document.getElementById("adminPassword");
+
+const adminBtn =
+  document.getElementById("adminBtn");
+
+const adminError =
+  document.getElementById("adminError");
+
+const adminList =
+  document.getElementById("adminList");
+
+
+/* =====================================================
+   5. INICIALIZACIÓN
+   ===================================================== */
+
+PARTICIPANTES.forEach(nombre => {
+  const option = document.createElement("option");
+  option.value = nombre;
+  option.textContent = nombre;
+  participant.appendChild(option);
+});
+
+if (
+  URL_FORMULARIO_DESEOS !== "PEGA_AQUI_TU_ENLACE" &&
+  /^https:\/\/(docs\.google\.com|forms\.gle)\//.test(URL_FORMULARIO_DESEOS)
+) {
+  wishLink.href = URL_FORMULARIO_DESEOS;
+} else {
+  wishLink.addEventListener("click", event => {
+    event.preventDefault();
+    alert("La organizadora todavía no ha configurado el formulario de deseos.");
+  });
+}
+
+
+/* =====================================================
+   6. REVELACIÓN DEL AMIGO SECRETO
+   ===================================================== */
+
+function revelarAmigo() {
+
+  error.style.display = "none";
+
+  result.classList.remove("show");
+
+  const nombre = participant.value;
+  const codigo = pin.value.trim();
+
+  if (!nombre) {
+    mostrarError("Selecciona tu nombre para continuar.");
+    return;
+  }
+
+  if (!/^\d{4}$/.test(codigo)) {
+    mostrarError("Ingresa un PIN válido de 4 dígitos.");
+    return;
+  }
+
+  if (PINES[nombre] !== codigo) {
+    pin.value = "";
+    mostrarError(
+      "Código incorrecto. Pídele tu PIN a Yanet por privado."
+    );
+    return;
+  }
+
+  // El PIN es correcto. Revelar únicamente su asignación.
+
+  const amigo = ASIGNACIONES[nombre];
+
+  friendName.textContent = amigo;
+
+  const deseo = LISTA_DESEOS[amigo];
+
+  giftText.textContent =
+    deseo && deseo.trim()
+      ? deseo
+      : "Esta persona todavía no ha registrado sus deseos.";
+
+  // Reinicia la animación para permitir nuevas revelaciones.
+  result.classList.remove("show");
+
+  void result.offsetWidth;
+
+  result.classList.add("show");
+
+  // Oculta el formulario de PIN después del acceso.
+  // El participante puede consultar su resultado sin
+  // volver a introducir el código durante esta sesión.
+
+  revealBtn.textContent = "¡AMIGO SECRETO DESCUBIERTO! 🎁";
+}
+
+function mostrarError(mensaje) {
+  error.textContent = mensaje;
+  error.style.display = "block";
+}
+
+revealBtn.addEventListener("click", revelarAmigo);
+
+pin.addEventListener("keydown", event => {
+  if (event.key === "Enter") revelarAmigo();
+});
+
+// Permitir solamente números en el PIN.
+pin.addEventListener("input", () => {
+  pin.value = pin.value.replace(/\D/g, "").slice(0, 4);
+});
+
+// Si se cambia de participante, ocultar el resultado anterior.
+participant.addEventListener("change", () => {
+  result.classList.remove("show");
+  error.style.display = "none";
+  pin.value = "";
+  revealBtn.textContent = "DESCUBRIR MI AMIGO SECRETO ✨";
+});
+
+
+/* =====================================================
+   7. PANEL DE ORGANIZADORA
+   ===================================================== */
+
+document.getElementById("organizerLink").addEventListener("click", () => {
+
+  participantSection.classList.add("hidden");
+  adminPanel.classList.remove("show");
+  adminLogin.classList.remove("hidden");
+
+  adminPassword.value = "";
+  adminError.style.display = "none";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+
+adminBtn.addEventListener("click", ingresarAdmin);
+
+adminPassword.addEventListener("keydown", event => {
+  if (event.key === "Enter") ingresarAdmin();
+});
+
+function ingresarAdmin() {
+
+  adminError.style.display = "none";
+
+  if (adminPassword.value !== ADMIN_PASS) {
+    adminError.textContent = "Contraseña incorrecta.";
+    adminError.style.display = "block";
+    return;
+  }
+
+  adminLogin.classList.add("hidden");
+  adminPanel.classList.add("show");
+
+  cargarListaAdmin();
+}
+
+
+function cargarListaAdmin() {
+
+  adminList.replaceChildren();
+
+  PARTICIPANTES.forEach(nombre => {
+
+    const item = document.createElement("div");
+    item.className = "admin-item";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("div");
+    name.className = "admin-name";
+    name.textContent = nombre;
+
+    const code = document.createElement("span");
+    code.className = "admin-pin";
+    code.textContent = "PIN: " + PINES[nombre];
+
+    info.appendChild(name);
+    info.appendChild(code);
+
+    const button = document.createElement("button");
+    button.className = "copy-btn";
+    button.textContent = "COPIAR MENSAJE";
+
+    button.addEventListener("click", async () => {
+
+      const mensaje =
+        `¡Hola ${nombre}! 🎄✨\n\n` +
+        `Este es tu código personal para descubrir ` +
+        `a tu amigo secreto:\n\n` +
+        `🔐 TU PIN: ${PINES[nombre]}\n\n` +
+        `Ingresa a la página del sorteo, selecciona tu nombre ` +
+        `y escribe este código para descubrir a quién te toca.\n\n` +
+        `🤫 ¡No compartas tu PIN con nadie!\n\n` +
+        `¡Mucha suerte! 🎁❤️`;
+
+      try {
+        await navigator.clipboard.writeText(mensaje);
+        button.textContent = "¡COPIADO! ✓";
+
+        setTimeout(() => {
+          button.textContent = "COPIAR MENSAJE";
+        }, 2000);
+
+      } catch (e) {
+        button.textContent = "ERROR AL COPIAR";
+      }
+    });
+
+    item.appendChild(info);
+    item.appendChild(button);
+
+    adminList.appendChild(item);
+  });
+}
+
+
+/* =====================================================
+   8. CERRAR SESIÓN DE ORGANIZADORA
+   ===================================================== */
+
+document.getElementById("adminLogout").addEventListener("click", () => {
+
+  adminPanel.classList.remove("show");
+  adminLogin.classList.add("hidden");
+  participantSection.classList.remove("hidden");
+
+  adminPassword.value = "";
+  adminList.replaceChildren();
+
+  // No se muestra ninguna asignación en el panel admin.
+});
+
+</script>
+
+</body>
+</html>
