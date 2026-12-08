@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ed">
+<title>Mi Lista de Deseos | Amigo Secreto 🎁</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,20,1;9..144,700,20,1&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#fff8ed;
+  --white:#fff;
+  --red:#c83e3b;
+  --red-dark:#a92f30;
+  --green:#1e6b52;
+  --green-dark:#174c3d;
+  --gold:#e5a93c;
+  --ink:#35443b;
+  --muted:#829087;
+  --line:#f1e5d6;
+  --shadow:0 15px 45px rgba(100,65,35,.10);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;min-height:100vh;padding:25px 15px;
+  background:
+    radial-gradient(circle at 5% 10%,#fce5d5 0,transparent 22%),
+    radial-gradient(circle at 95% 35%,#e7f1e5 0,transparent 25%),
+    var(--cream);
+  color:var(--ink);font-family:'Nunito',sans-serif;overflow-x:hidden;
+}
+.snow-layer {position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snowflake {
+  position:absolute;top:-20px;color:white;
+  text-shadow:0 1px 3px #d7cbb8;opacity:.8;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to {transform:translate3d(25px,110vh,0) rotate(360deg)}
+}
+.page {position:relative;z-index:1;width:100%;max-width:540px;margin:0 auto}
+.header {text-align:center;padding:10px 8px 22px}
+.top-label {
+  display:inline-block;background:#fff;border:1px solid var(--line);
+  color:var(--green);border-radius:30px;padding:7px 15px;
+  font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+}
+.hero-art {font-size:39px;margin:15px 0 5px;animation:bob 3s ease-in-out infinite}
+@keyframes bob {50%{transform:translateY(-7px)}}
+h1,h2 {font-family:'Fraunces',serif}
+h1 {font-size:clamp(30px,8vw,42px);line-height:1.15;color:var(--green-dark);margin:12px 0}
+h1 span {color:var(--red)}
+.subtitle {font-size:13px;line-height:1.75;color:#78857b;max-width:420px;margin:0 auto}
+.decor {color:var(--gold);letter-spacing:8px;margin:17px 0}
+.card {
+  background:#fff;border:1px solid #f2e8dc;
+  border-radius:24px;padding:27px 24px;box-shadow:var(--shadow);
+}
+.intro-note {
+  padding:15px;background:#f0f7ef;border:1px solid #d9e9d8;
+  border-radius:15px;font-size:12px;line-height:1.75;color:#526d58;
+  margin-bottom:24px;
+}
+.intro-note strong {color:var(--green-dark)}
+.form-group {margin-bottom:22px}
+label {
+  display:block;font-size:13px;font-weight:900;
+  color:var(--green-dark);margin-bottom:8px;
+}
+.required {color:var(--red)}
+.hint {font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 9px}
+input,select,textarea {
+  display:block;width:100%;border:1.5px solid var(--line);
+  background:#fffdf9;border-radius:13px;padding:14px;
+  color:var(--ink);font:600 14px 'Nunito',sans-serif;
+  outline:none;transition:.2s;
+}
+select,input {min-height:51px}
+textarea {min-height:110px;resize:vertical;line-height:1.65}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--green);box-shadow:0 0 0 3px #1e6b5215;
+}
+::placeholder {color:#bcb6ac;font-weight:500}
+.btn {
+  border:0;width:100%;min-height:55px;border-radius:15px;
+  background:var(--red);color:white;
+  font:900 13px 'Nunito',sans-serif;letter-spacing:.5px;
+  cursor:pointer;box-shadow:0 6px 0 var(--red-dark);transition:.2s;
+}
+.btn:hover {filter:brightness(1.05);transform:translateY(-2px)}
+.btn:active {transform:translateY(3px);box-shadow:0 3px 0 var(--red-dark)}
+.btn:disabled {opacity:.65;cursor:wait;transform:none}
+.privacy {
+  text-align:center;font-size:11px;color:var(--muted);
+  line-height:1.7;margin:16px 5px 0;
+}
+.back-link {
+  display:block;text-align:center;margin-top:20px;
+  color:var(--green);font-size:12px;font-weight:900;
+  text-decoration:none;padding:12px;
+}
+.back-link:hover {color:var(--red)}
+.status {
+  display:none;margin-top:16px;padding:13px;
+  border-radius:12px;font-size:12px;line-height:1.6;text-align:center;
+}
+.status.error {display:block;background:#fff0ee;border:1px solid #f4c6c0;color:#b63836}
+.success {
+  display:none;text-align:center;padding:10px 0;
+}
+.success.show {display:block;animation:reveal .7s ease both}
+@keyframes reveal {
+  from {opacity:0;transform:translateY(20px) scale(.96);filter:blur(4px)}
+  to {opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.success-art {font-size:65px;margin:14px 0;animation:bob 2s ease-in-out infinite}
+.success h2 {font-size:30px;color:var(--green-dark);line-height:1.2;margin:12px 0}
+.success p {font-size:13px;line-height:1.8;color:var(--muted);margin:12px 0 22px}
+.success-box {
+  background:#f0f7ef;border:1px solid #d9e9d8;
+  border-radius:17px;padding:18px;margin:18px 0 22px;
+  font-size:13px;line-height:1.7;color:var(--green-dark);
+}
+#confetti {position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti-piece {
+  position:absolute;top:-15px;width:8px;height:12px;
+  animation:confettiFall 2.8s ease-in forwards;
+}
+@keyframes confettiFall {
+  to {transform:translateY(105vh) rotate(760deg);opacity:.1}
+}
+.hp-field {position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+footer {text-align:center;color:#9a9b8c;font-size:10px;margin:23px 0;line-height:1.8}
+@media(max-width:390px) {
+  body {padding:17px 11px}
+  .card {padding:22px 17px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div class="snow-layer" id="snow"></div>
+<div id="confetti"></div>
+
+<main class="page">
+
+<header class="header">
+  <div class="top-label">💌 Un regalo pensado con cariño</div>
+  <div class="hero-art">🎁 🎄 ✨</div>
+  <h1>Mi Lista de <span>Deseos</span></h1>
+  <p class="subtitle">
+    ¡Ayúdale a tu amigo secreto a elegir el regalo perfecto!
+    Cuéntanos qué te gustaría recibir. ❤️
+  </p>
+  <div class="decor">✦ ❄ ✦ ❄ ✦</div>
+</header>
+
+<section class="card">
+
+  <div id="formSection">
+
+    <div class="intro-note">
+      🎄 <strong>¡Bienvenido a tu rincón de deseos!</strong><br>
+      Puedes escribir varias opciones, mencionar marcas,
+      modelos, colores y tallas. Mientras más pistas compartas,
+      más fácil será encontrar un regalo que te encante.
+      <br><br>
+      🤫 Tus respuestas serán tratadas con discreción por la
+      organización y se utilizarán para orientar la elección
+      de tu amigo secreto. No compartas información personal sensible.
+    </div>
+
+    <form id="wishForm">
+
+      <!-- Campo oculto anti-spam de Formspree -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">No completar este campo</label>
+        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <input type="hidden" name="_subject" value="Nueva Lista de Deseos - Amigo Secreto">
+
+      <div class="form-group">
+        <label for="nombre">
+          🎅 1. ¿Cuál es tu nombre? <span class="required">*</span>
+        </label>
+        <p class="hint">Selecciona tu nombre tal como aparece en el sorteo.</p>
+        <select id="nombre" name="Nombre" required>
+          <option value="">Selecciona tu nombre</option>
+          <option value="David">David</option>
+          <option value="Fernando">Fernando</option>
+          <option value="Geraldine">Geraldine</option>
+          <option value="Gilbert">Gilbert</option>
+          <option value="Luis">Luis</option>
+          <option value="Luy">Luy</option>
+          <option value="Nector">Nector</option>
+          <option value="Rubi">Rubi</option>
+          <option value="Yanet">Yanet</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="regalos">
+          🎁 2. ¿Qué regalos te gustaría recibir?
+          <span class="required">*</span>
+        </label>
+        <p class="hint">
+          Puedes poner varias opciones. Indica marcas, modelos,
+          colores, tallas o ejemplos para dar mejores pistas.
+        </p>
+        <textarea id="regalos" name="Regalos deseados" required
+          placeholder="Ejemplo: una cartera color beige, un perfume floral, una agenda bonita..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="intereses">
+          🌟 3. ¿Qué cosas te gustan o cuáles son tus intereses?
+        </label>
+        <p class="hint">
+          Tecnología, libros, maquillaje, deporte, cocina,
+          decoración, ropa, accesorios, videojuegos, etc.
+        </p>
+        <textarea id="intereses" name="Gustos e intereses"
+          placeholder="Cuéntanos un poquito sobre tus gustos..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="evitar">
+          🚫 4. ¿Hay algo que definitivamente NO te gustaría recibir?
+        </label>
+        <p class="hint">Ayúdale a tu amigo secreto a evitar elecciones que no te gusten.</p>
+        <textarea id="evitar" name="Regalos que prefiero evitar"
+          placeholder="Ejemplo: no uso perfumes fuertes, no me gustan los colores neón..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="adicional">
+          💝 5. ¿Alguna indicación adicional para tu amigo secreto?
+        </label>
+        <p class="hint">Cualquier detalle o pista que quieras compartir.</p>
+        <textarea id="adicional" name="Indicaciones adicionales"
+          placeholder="¡Aquí puedes agregar cualquier otra pista!"></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">
+        ENVIAR MI LISTA DE DESEOS 🎄
+      </button>
+
+      <div class="status" id="formStatus" role="alert"></div>
+
+      <p class="privacy">
+        🔒 Tus respuestas se enviarán a la organización mediante
+        un formulario seguro de recepción. Solo comparte información
+        relacionada con tus preferencias de regalo.
+      </p>
+
+    </form>
+  </div>
+
+  <div class="success" id="successSection" aria-live="polite">
+    <div class="success-art">🎄 🎁 ✨</div>
+    <h2>¡Tus deseos ya fueron enviados a los elfos de la organización! 🎁</h2>
+    <p>
+      ¡Qué emoción! Tu lista de deseos ha sido recibida.
+      Ahora tu amigo secreto tendrá algunas pistas para
+      preparar una sorpresa especial para ti. ❤️
+    </p>
+    <div class="success-box">
+      💌 ¡Gracias por participar!<br>
+      Recuerda guardar el secreto y disfrutar de la magia
+      de esta Navidad.
+    </div>
+    <button class="btn" id="goToSorteo">
+      IR A DESCUBRIR A MI AMIGO SECRETO 🎅
+    </button>
+  </div>
+
+</section>
+
+<a href="index.html" class="back-link">← Volver a la página principal</a>
+
+<footer>
+  Hecho con cariño ❤️ para una Navidad inolvidable.
+  <br>🎄 ¡Que se cumplan todos tus deseos!
+</footer>
+
+</main>
+
+<script>
+/* =====================================================
+   1. CONFIGURACIÓN DE FORMSPREE
+   ===================================================== */
+
+// Reemplaza este texto con el endpoint de tu formulario.
+// Ejemplo: https://formspree.io/f/abcdefgh
+const FORMSPREE_ENDPOINT = "PEGA_AQUI_TU_ENDPOINT";
+
+/* =====================================================
+   2. NIEVE NAVIDEÑA
+   ===================================================== */
+
+(function crearNieve() {
+  const container = document.getElementById("snow");
+  const symbols = ["❄","❅","✧"];
+  const count = window.matchMedia("(max-width:600px)").matches ? 12 : 22;
+
+  for (let i=0;i<count;i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = symbols[i % symbols.length];
+    flake.style.left = Math.random()*100 + "%";
+    flake.style.fontSize = (9 + Math.random()*11) + "px";
+    flake.style.animationDuration = (9 + Math.random()*12) + "s";
+    flake.style.animationDelay = (-Math.random()*18) + "s";
+    container.appendChild(flake);
+  }
+})();
+
+/* =====================================================
+   3. CONFETI
+   ===================================================== */
+
+function lanzarConfeti() {
+  const container = document.getElementById("confetti");
+  const colors = ["#c83e3b","#1e6b52","#e5a93c","#f4a6a0","#8ab69a"];
+  container.replaceChildren();
+
+  for (let i=0;i<65;i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random()*100 + "%";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = Math.random()*.7 + "s";
+    piece.style.animationDuration = (2 + Math.random()*1.4) + "s";
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => container.replaceChildren(),4000);
+}
+
+/* =====================================================
+   4. VALIDACIÓN Y ENVÍO AJAX
+   ===================================================== */
+
+const wishForm = document.getElementById("wishForm");
+const submitBtn = document.getElementById("submitBtn");
+const formStatus = document.getElementById("formStatus");
+
+wishForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  formStatus.className = "status";
+  formStatus.textContent = "";
+
+  // Comprobar que se haya configurado el endpoint.
+  if (
+    FORMSPREE_ENDPOINT === https://formspree.io/f/xnpvnpjn ||
+    !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(FORMSPREE_ENDPOINT)
+  ) {
+    formStatus.className = "status error";
+    formStatus.textContent =
+      "⚠️ La organización todavía no ha configurado el formulario de recepción. Por favor, inténtalo más tarde.";
+    return;
+  }
+
+  if (!wishForm.reportValidity()) return;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "ENVIANDO TUS DESEOS... ✨";
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      body: new FormData(wishForm),
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const detail = Array.isArray(data.errors)
+        ? data.errors.map(item => item.message).join(" ")
+        : "";
+
+      throw new Error(detail || "No fue posible enviar tus respuestas.");
+    }
+
+    // Mostrar confirmación únicamente si Formspree acepta el envío.
+    document.getElementById("formSection").style.display = "none";
+    document.getElementById("successSection").classList.add("show");
+
+    lanzarConfeti();
+    window.scrollTo({top:0,behavior:"smooth"});
+
+  } catch (error) {
+    formStatus.className = "status error";
+    formStatus.textContent =
+      "❌ No pudimos enviar tu lista. Comprueba tu conexión e inténtalo nuevamente. " +
+      (error.message ? error.message : "");
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "ENVIAR MI LISTA DE DESEOS 🎄";
+  }
+});
+
+/* =====================================================
+   5. VOLVER AL SORTEO
+   ===================================================== */
+
+document.getElementById("goToSorteo").addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>
