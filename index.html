@@ -588,8 +588,8 @@
 <main class="container">
   <section class="banner">
     <div class="banner-copy">
-      <h1>Intercambio de Navidad 2026</h1>
-      <p>Consulta a quién te tocó regalar, registra tus opciones de regalo y revisa las pistas de tu amigo secreto con tu PIN personal.</p>
+      <h1>Amigo Secreto 2026</h1>
+      <p>Comparte pistas, descubre a tu amigo y elige el regalo ideal usando tu PIN personal.</p>
     </div>
     <div class="budget-pill">
       <span>Monto referencial</span>
@@ -604,9 +604,7 @@
   </nav>
 
   <section class="card">
-    <!-- =========================================
-         PESTAÑA 1: DESCUBRIR AMIGO
-         ========================================= -->
+    <!-- PESTAÑA 1: DESCUBRIR AMIGO -->
     <section class="panel active" id="panel-discover">
       <div class="panel-header">
         <h2>¿Quién es tu amigo secreto?</h2>
@@ -636,9 +634,7 @@
       </div>
     </section>
 
-    <!-- =========================================
-         PESTAÑA 2: MIS DESEOS
-         ========================================= -->
+    <!-- PESTAÑA 2: MIS DESEOS -->
     <section class="panel" id="panel-register">
       <div class="panel-header">
         <h2>Registra tu lista de deseos</h2>
@@ -708,9 +704,7 @@
       </div>
     </section>
 
-    <!-- =========================================
-         PESTAÑA 3: SUS DESEOS
-         ========================================= -->
+    <!-- PESTAÑA 3: SUS DESEOS -->
     <section class="panel" id="panel-view">
       <div class="panel-header">
         <h2>Deseos de tu amigo secreto</h2>
@@ -771,7 +765,7 @@
    1. CONFIGURACIÓN DE ENLACES Y CLAVE
    ===================================================== */
 
-const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1aCCg8v05NHpyLcFyPUv7bE8XrztT1GPg/export?format=csv";
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1jc9Obeqxy_54VVGI0bayeXN0gpDw4m94FsknB_uC4g8/export?format=csv";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xnpvnpjn";
 
@@ -919,7 +913,6 @@ function cambiarPanel(nombre) {
     panel.classList.toggle("active", panel.id === "panel-" + nombre);
   });
 
-  // Limpieza automática de campos y PIN al cambiar de pestaña
   $("discoverName").value = "";
   $("discoverPin").value = "";
   $("discoverResult").classList.remove("show");
@@ -1262,7 +1255,9 @@ async function verDeseosAmigo() {
     });
 
     if (!respuesta.ok) {
-      throw new Error("Google Sheets respondió con el estado " + respuesta.status + ".");
+      throw new Error(
+        "Google Sheets respondió con el estado " + respuesta.status + ". Verifica que la hoja esté compartida como «Cualquier persona con el enlace (Lector)»."
+      );
     }
 
     const csv = await respuesta.text();
@@ -1272,7 +1267,7 @@ async function verDeseosAmigo() {
       csv.trim().startsWith("<html")
     ) {
       throw new Error(
-        "La hoja no está accesible como CSV público. Verifica que esté compartida como «Cualquier persona con el enlace (Lector)»."
+        "La hoja no está publicada como CSV público. Ve a Archivo > Compartir > Publicar en la web > .csv."
       );
     }
 
@@ -1304,7 +1299,6 @@ async function verDeseosAmigo() {
     const nombreBuscado = amigo.trim().toLocaleLowerCase("es");
     let ultimoRegistro = null;
 
-    // Recorre todas las filas y conserva la última registrada por el amigo secreto
     for (let i = 1; i < filas.length; i++) {
       const fila = filas[i];
       const nombreFila = String(fila[columnas.nombre] || "")
