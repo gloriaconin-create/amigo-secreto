@@ -767,7 +767,7 @@
 
 const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1jc9Obeqxy_54VVGI0bayeXN0gpDw4m94FsknB_uC4g8/export?format=csv";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xnpvnpjn";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLH3hlyYhdj-gFSPwLnM3KZxZk6iEZTp7PZt1oQptiPGF-6tLwojrof2g7QOCsSwCrFQ/exec";
 
 const ADMIN_PASS = "yanet2026";
 
@@ -981,7 +981,7 @@ $("discoverName").addEventListener("change", () => {
 });
 
 /* =====================================================
-   6. PESTAÑA 2: DESBLOQUEAR Y ENVIAR DESEOS (FORMSPREE)
+   6. PESTAÑA 2: DESBLOQUEAR Y ENVIAR DESEOS (GOOGLE SHEETS)
    ===================================================== */
 
 function desbloquearFormulario() {
@@ -1038,12 +1038,12 @@ formulario.addEventListener("submit", async event => {
   }
 
   if (
-    FORMSPREE_ENDPOINT === "PEGA_AQUI_TU_ENDPOINT" ||
-    !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(FORMSPREE_ENDPOINT)
+    !GOOGLE_SCRIPT_URL ||
+    !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(GOOGLE_SCRIPT_URL)
   ) {
     mostrarEstado(
       "wishStatus",
-      "La organización todavía no ha configurado el formulario de recepción."
+      "La organización todavía no ha configurado el script de guardado."
     );
     return;
   }
@@ -1054,20 +1054,11 @@ formulario.addEventListener("submit", async event => {
   submitWishBtn.textContent = "Guardando tu lista...";
 
   try {
-    const response = await fetch(FORMSPREE_ENDPOINT, {
+    await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
-      body: new FormData(formulario),
-      headers: { "Accept": "application/json" }
+      mode: "no-cors",
+      body: new FormData(formulario)
     });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      const detalle = Array.isArray(data.errors)
-        ? data.errors.map(item => item.message).join(" ")
-        : "";
-      throw new Error(detalle || "No se pudo registrar la respuesta.");
-    }
 
     formulario.classList.add("hidden");
     $("registerFormArea").classList.remove("show");
@@ -1075,8 +1066,7 @@ formulario.addEventListener("submit", async event => {
   } catch (error) {
     mostrarEstado(
       "wishStatus",
-      "No pudimos enviar tu lista. Comprueba tu conexión e inténtalo nuevamente. " +
-      error.message
+      "No pudimos enviar tu lista. Comprueba tu conexión e inténtalo nuevamente."
     );
   } finally {
     submitWishBtn.disabled = false;
