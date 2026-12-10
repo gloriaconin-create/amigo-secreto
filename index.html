@@ -3,371 +3,782 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0A1931">
-<meta name="description" content="Amigo Secreto 2026 - Una Navidad para compartir.">
-<title>Amigo Secreto 2026 ✨</title>
+<meta name="theme-color" content="#0B2249">
+<meta name="description" content="Amigo Secreto 2026 - Intercambio de regalos.">
+<title>Amigo Secreto · 2026</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--royal:#0039A6;--electric:#0055FF;--ink:#1E293B;--muted:#64748B;--line:#E2E8F0;--surface:#FFFFFF;--page:#F5F7FA;--amber:#D4AF37;--success:#16794B;--danger:#B42318;--info:#174A9A}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--page);color:var(--ink);font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button,input,select,textarea{font:inherit}button{touch-action:manipulation}
-.app{width:min(100% - 40px,920px);margin:0 auto;padding:0 0 36px}
-.topbar{width:100vw;position:relative;left:50%;transform:translateX(-50%);min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;padding:0 max(22px,calc((100vw - 920px)/2));border-bottom:1px solid var(--line);margin:0}
-.topbar-brand{font-size:14px;font-weight:700;letter-spacing:-.25px;color:var(--ink)}.topbar-brand span{color:var(--royal)}
-.admin-link{border:0;background:transparent;color:#64748B;font-size:12px;font-weight:600;cursor:pointer;padding:10px 0;text-decoration:none}.admin-link:hover{color:var(--royal)}
-.hero{margin:26px 0 22px;padding:31px 34px;border-radius:18px;background:linear-gradient(90deg,#0039A6,#0055FF);color:#fff}
-.hero-kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.82;margin:0 0 9px}
-.hero h1{font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:700;letter-spacing:-1px;margin:0 0 9px}.hero p{margin:0;max-width:620px;color:rgba(255,255,255,.88);font-size:13px;line-height:1.7}
-.tabs{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px;background:#EDF1F6;border-radius:999px;margin:0 auto 20px;width:fit-content;max-width:100%}
-.tab{min-height:43px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#475569;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;transition:background .18s,color .18s,box-shadow .18s}
-.tab:hover{color:var(--royal);background:rgba(255,255,255,.65)}.tab.active{background:#fff;color:var(--royal);box-shadow:0 1px 3px rgba(15,23,42,.10)}
-.tab-icon{display:none}.tab-text{font-size:12px;font-weight:600;line-height:1.3;text-align:center}
-.main-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,42px);min-height:320px;box-shadow:0 2px 8px rgba(15,23,42,.035)}
-.panel{display:none}.panel.active{display:block;animation:panelIn .2s ease both}@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.panel-heading{text-align:left;margin-bottom:28px}.panel-heading h2{font-size:22px;line-height:1.3;letter-spacing:-.55px;color:var(--ink);font-weight:700;margin:0 0 8px}.panel-heading p{font-size:13px;line-height:1.7;color:var(--muted);margin:0;max-width:650px}.gold-line{display:none}
-.form-group{margin-bottom:20px}label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:8px}
-.input{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);outline:none;font-size:13px;transition:border-color .18s,box-shadow .18s}
-.input:focus{border-color:var(--electric);box-shadow:0 0 0 3px rgba(0,85,255,.10)}.input::placeholder{color:#94A3B8}
-.pin-input{text-align:center;font-size:21px;font-weight:700;letter-spacing:9px;padding-left:20px}textarea.input{min-height:112px;resize:vertical;line-height:1.65}
-.helper{color:var(--muted);font-size:11px;line-height:1.6;margin:6px 0 0}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:48px;padding:12px 20px;border:0;border-radius:999px;background:var(--royal);color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,transform .18s}
-.btn:hover{background:#002F88;transform:translateY(-1px)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
-.btn-gold{background:#F7F3E7;color:#725A16;border:1px solid #E7D9A8;box-shadow:none}.btn-gold:hover{background:#F1E8CE;color:#5C4811}
-.btn-outline{background:#fff;color:var(--royal);border:1px solid #CBD5E1}.btn-outline:hover{background:#F8FAFC}.btn-small{min-height:42px;font-size:11px}
-.status{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.6;font-weight:600}
-.status.error{display:block;background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}.status.success{display:block;background:#ECFDF3;color:var(--success);border:1px solid #ABEFC6}.status.loading{display:block;background:#EFF6FF;color:var(--info);border:1px solid #BFDBFE}
-.result{display:none;margin-top:24px;text-align:center}.result.show{display:block;animation:panelIn .25s ease both}
-.result-box{border:1px solid #E7D9A8;border-radius:16px;background:#FFFEFA;padding:28px 18px;position:relative;overflow:hidden}
-.result-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#92731E}.result-emoji{display:none}
-.result-name{font-size:clamp(28px,6vw,38px);font-weight:700;letter-spacing:-1px;color:var(--royal);margin:12px 0;overflow-wrap:anywhere}
-.result-message{font-size:12px;line-height:1.75;color:var(--muted);margin:9px auto 0;max-width:440px}
-.form-unlocked{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:22px}.form-unlocked.show{display:block;animation:panelIn .2s ease}
-.fixed-name{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--ink);font-size:13px;font-weight:700;margin-bottom:20px}.fixed-name span:last-child{font-size:10px;color:var(--success);font-weight:700}
-.wish-display{display:none;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.wish-display.show{display:block;animation:panelIn .2s ease}
-.wish-display h3{font-size:18px;color:var(--ink);font-weight:700;margin:0 0 12px}.wish-content{color:#475569;font-size:13px;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap}
-.wish-field{padding:14px 0;border-top:1px solid var(--line);text-align:left}.wish-field:first-child{border-top:0;padding-top:4px}
-.wish-field h4{margin:0 0 6px;color:var(--royal);font-size:11px;font-weight:700;letter-spacing:.2px}.wish-field p{margin:0;color:#475569;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.empty-wish{color:var(--muted);font-size:12px;line-height:1.8}
-.info-note{background:#F8FAFC;border:1px solid var(--line);padding:14px;border-radius:10px;color:#64748B;font-size:11px;line-height:1.7;margin-bottom:20px}
-.confirmation{display:none;text-align:left;padding:10px 0}.confirmation.show{display:block;animation:panelIn .2s ease}.confirmation-icon{display:none}
-.confirmation h3{color:var(--ink);font-size:22px;letter-spacing:-.4px;line-height:1.3;margin:8px 0}.confirmation p{color:var(--muted);font-size:13px;line-height:1.8}
-.admin-area{display:none;margin-top:18px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.035)}.admin-area.show{display:block}
-.admin-area h3{color:var(--ink);font-size:18px;margin:0 0 8px;font-weight:700}.admin-area p{color:var(--muted);font-size:12px;line-height:1.7}
-.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.admin-name{font-size:12px;font-weight:700;color:var(--ink)}.admin-pin{display:block;margin-top:4px;color:#8A6A13;font-size:12px;letter-spacing:2px;font-weight:700}
-.copy-btn{background:#EFF6FF;border:1px solid #DBEAFE;color:var(--royal);border-radius:999px;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}.copy-btn:hover{background:#DBEAFE}
-footer{text-align:center;margin:24px 0 0;color:#94A3B8;font-size:11px;line-height:1.8}footer .footer-gold{display:none}.hidden{display:none!important}
-@media(max-width:650px){.app{width:min(100% - 28px,920px)}.topbar{min-height:60px;padding:0 18px}.hero{margin:18px 0;padding:25px 22px;border-radius:14px}.tabs{width:100%;border-radius:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}.tab{min-height:48px;padding:7px 5px;white-space:normal;border-radius:999px}.tab-text{font-size:10px}.main-card{padding:23px 18px;border-radius:14px}.admin-item{align-items:flex-start}.copy-btn{font-size:9px;padding:9px}}
-@media(max-width:390px){.topbar-brand{font-size:12px}.admin-link{font-size:11px}.tab-text{font-size:9px}.main-card{padding:20px 15px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  :root {
+    --royal-deep: #0B2249;
+    --royal: #123C82;
+    --royal-accent: #1D56B8;
+    --gold: #C69B36;
+    --gold-soft: #F9F4E6;
+    --gold-border: #E5D4A1;
+    --ivory: #FDFBF7;
+    --bg: #F3F5F8;
+    --white: #FFFFFF;
+    --ink: #162338;
+    --slate: #5A6A82;
+    --border: #E1E7EF;
+    --success-bg: #ECFDF5;
+    --success-ink: #116943;
+    --error-bg: #FEF2F2;
+    --error-ink: #B42318;
+    --info-bg: #EFF6FF;
+    --info-ink: #16499C;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea { font: inherit; }
+  button { touch-action: manipulation; }
+
+  /* Barra superior fija y limpia */
+  .navbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .navbar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    color: var(--royal-deep);
+  }
+
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .org-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--slate);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .org-btn:hover {
+    border-color: var(--royal);
+    color: var(--royal);
+    background: #F8FAFC;
+  }
+
+  /* Contenedor principal */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  /* Banner principal Azul Royal */
+  .banner {
+    background: linear-gradient(125deg, var(--royal-deep) 0%, var(--royal) 65%, var(--royal-accent) 100%);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: -45px;
+    width: 195px;
+    height: 195px;
+    border-radius: 50%;
+    border: 24px solid rgba(198, 155, 54, 0.14);
+    pointer-events: none;
+  }
+
+  .banner-copy h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.8vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+
+  .banner-copy p {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 470px;
+  }
+
+  .budget-pill {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(229, 212, 161, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+  }
+
+  .budget-pill span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #F3D993;
+  }
+
+  .budget-pill strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    margin-top: 2px;
+  }
+
+  /* Control segmentado de 3 pestañas */
+  .nav-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #E6EBF2;
+    padding: 6px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+
+  .nav-pill {
+    border: 0;
+    background: transparent;
+    color: var(--slate);
+    padding: 11px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+  }
+
+  .nav-pill:hover {
+    color: var(--royal-deep);
+  }
+
+  .nav-pill.active {
+    background: var(--white);
+    color: var(--royal);
+    box-shadow: 0 2px 6px rgba(11, 34, 73, 0.08);
+  }
+
+  /* Tarjeta central */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: clamp(24px, 4vw, 36px);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-header h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--royal-deep);
+  }
+
+  .panel-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* Grid 2 columnas para Nombre + PIN */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .req { color: var(--error-ink); }
+
+  .control {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+
+  .control:focus {
+    border-color: var(--royal-accent);
+    box-shadow: 0 0 0 3px rgba(29, 86, 184, 0.12);
+  }
+
+  .pin-control {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    padding-left: 20px;
+  }
+
+  textarea.control {
+    min-height: 96px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .hint {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  /* Botones */
+  .btn-primary {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--royal);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  .btn-primary:hover { background: var(--royal-deep); }
+  .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+  .btn-gold {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: #6B4F0E;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  .btn-gold:hover { background: #F2E8CC; }
+
+  .btn-secondary {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #F8FAFC; }
+
+  /* Alertas */
+  .alert {
+    display: none;
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .alert.error { display: block; background: var(--error-bg); color: var(--error-ink); border: 1px solid #FECACA; }
+  .alert.success { display: block; background: var(--success-bg); color: var(--success-ink); border: 1px solid #A7F3D0; }
+  .alert.loading { display: block; background: var(--info-bg); color: var(--info-ink); border: 1px solid #BFDBFE; }
+
+  /* Resultado del sorteo */
+  .reveal-box {
+    display: none;
+    margin-top: 22px;
+    background: var(--ivory);
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 26px 20px;
+    text-align: center;
+  }
+
+  .reveal-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+  .reveal-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #8A6816;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .reveal-person {
+    margin: 14px 0 8px;
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--royal-deep);
+  }
+
+  .reveal-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* Formulario desbloqueado */
+  .unlocked-area { display: none; }
+  .unlocked-area.show { display: block; animation: fadeIn 0.22s ease; }
+
+  .identity-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .badge-ok {
+    font-size: 11px;
+    color: var(--success-ink);
+    background: var(--success-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .notice-box {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: #5E460D;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  /* Tarjeta de deseos del amigo */
+  .wishes-card {
+    display: none;
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .wishes-card.show { display: block; animation: fadeIn 0.25s ease; }
+
+  .wishes-head {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--gold-border);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .wishes-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--royal-deep);
+  }
+
+  .wishes-body { padding: 18px 20px; }
+
+  .wish-row {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wish-row:first-child { padding-top: 0; }
+  .wish-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .wish-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--royal);
+    margin-bottom: 4px;
+  }
+
+  .wish-val {
+    font-size: 14px;
+    color: var(--ink);
+    white-space: pre-wrap;
+    margin: 0;
+  }
+
+  .empty-state {
+    margin: 0;
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* Confirmación de envío */
+  .done-box {
+    display: none;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  .done-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .done-box h3 { margin: 0 0 8px; font-size: 20px; color: var(--royal-deep); }
+  .done-box p { margin: 0 0 20px; color: var(--slate); font-size: 13px; }
+
+  /* Panel de organización */
+  .admin-box {
+    display: none;
+    margin-top: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .admin-box.show { display: block; }
+
+  .admin-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+
+  .admin-row strong { font-size: 13px; color: var(--ink); }
+  .admin-row span { font-size: 12px; color: #8A6816; font-weight: 700; margin-left: 10px; letter-spacing: 1.5px; }
+
+  .btn-copy {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: var(--royal);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-copy:hover { background: #EFF6FF; border-color: var(--royal); }
+
+  footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 640px) {
+    .banner { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
+    .budget-pill { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; }
+    .grid-2 { grid-template-columns: 1fr; gap: 0; }
+    .nav-pill { font-size: 12px; padding: 10px 6px; }
+  }
 </style>
 </head>
-
 <body>
-<main class="app">
-<header class="topbar">
-  <div class="topbar-brand">Amigo Secreto <span>· 2026</span></div>
-  <button class="admin-link" id="organizerLink" type="button">Organización</button>
-</header>
-<section class="hero" aria-label="Bienvenida">
-  <p class="hero-kicker">Dinámica de intercambio · 2026</p>
-  <h1>Comparte, sorprende y disfruta.</h1>
-  <p>Bienvenido a tu espacio de Amigo Secreto. Descubre a quién sorprenderás y consulta las pistas para elegir un regalo especial.</p>
-</section>
 
-<!-- NAVEGACIÓN PRINCIPAL -->
-<nav class="tabs" aria-label="Secciones principales">
-  <button class="tab active" data-tab="discover" aria-selected="true">
-    <span class="tab-text">Descubrir mi amigo</span>
-  </button>
-  <button class="tab" data-tab="register" aria-selected="false">
-    <span class="tab-text">Registrar mis deseos</span>
-  </button>
-  <button class="tab" data-tab="view" aria-selected="false">
-    <span class="tab-text">Ver deseos de mi amigo</span>
-  </button>
-</nav>
-
-<section class="main-card">
-
-  <!-- =========================================
-       PANEL 1: DESCUBRIR AMIGO SECRETO
-       ========================================= -->
-  <section class="panel active" id="panel-discover">
-    <div class="panel-heading">
-      <h2>Descubre a tu amigo secreto</h2>
-      <p>
-        Descubre quién será la persona a quien alegrarás
-        esta Navidad. Solo necesitas tu nombre y PIN personal.
-      </p>
-      <div class="gold-line">✦</div>
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Amigo Secreto · 2026</span>
     </div>
-
-    <div class="form-group">
-      <label for="discoverName">🎄 Selecciona tu nombre</label>
-      <select class="input participant-select" id="discoverName">
-        <option value="">Selecciona tu nombre...</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="discoverPin">🔐 Ingresa tu PIN de 4 dígitos</label>
-      <input class="input pin-input" type="password"
-        id="discoverPin" inputmode="numeric" maxlength="4"
-        autocomplete="off" placeholder="••••">
-    </div>
-
-    <button class="btn" id="discoverBtn">
-      Descubrir mi amigo
-    </button>
-
-    <div class="status" id="discoverStatus" role="alert"></div>
-
-    <div class="result" id="discoverResult" aria-live="polite">
-      <div class="result-box">
-        <div class="result-eyebrow">TU AMIGO SECRETO ES</div>
-        <div class="result-emoji">🎁</div>
-        <div class="result-name" id="discoverFriend"></div>
-        <p class="result-message">
-          ¡Esta Navidad tienes una misión especial!
-          Prepara una sorpresa llena de cariño. ❤️
-        </p>
-      </div>
-      <p class="result-message" style="text-align:center;margin-top:14px">
-        🤫 Recuerda mantener el secreto hasta el gran día.
-      </p>
-    </div>
-  </section>
-
-  <!-- =========================================
-       PANEL 2: REGISTRAR LISTA DE DESEOS
-       ========================================= -->
-  <section class="panel" id="panel-register">
-    <div class="panel-heading">
-      <h2>Registrar mis deseos</h2>
-      <p>
-        Comparte tus gustos y preferencias para que tu amigo
-        secreto encuentre un regalo que realmente te encante.
-      </p>
-      <div class="gold-line">✦</div>
-    </div>
-
-    <div id="registerAuth">
-      <div class="info-note">
-        🔒 <strong>Identificación personal.</strong>
-        Antes de registrar tus deseos, necesitamos verificar
-        que eres el titular de tu nombre. Tu PIN es personal.
-      </div>
-
-      <div class="form-group">
-        <label for="registerName">🎄 Selecciona tu nombre</label>
-        <select class="input participant-select" id="registerName">
-          <option value="">Selecciona tu nombre...</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="registerPin">🔐 Tu PIN de 4 dígitos</label>
-        <input class="input pin-input" type="password"
-          id="registerPin" inputmode="numeric" maxlength="4"
-          autocomplete="off" placeholder="••••">
-      </div>
-
-      <button class="btn btn-gold" id="unlockRegisterBtn">
-        Verificar y continuar
-      </button>
-
-      <div class="status" id="registerStatus" role="alert"></div>
-    </div>
-
-    <div class="form-unlocked" id="registerFormArea">
-      <div class="fixed-name">
-        <span id="fixedParticipantName"></span>
-        <span>✓ IDENTIDAD VALIDADA</span>
-      </div>
-
-      <div class="info-note">
-        💝 ¡Ahora sí! Cuéntanos qué te gustaría recibir.
-        Puedes compartir varias opciones, marcas, modelos,
-        colores y tallas para dar buenas pistas.
-      </div>
-
-      <form id="wishForm">
-        <input type="hidden" name="Nombre" id="wishName">
-
-        <input type="hidden" name="_subject"
-          value="Lista de Deseos - Amigo Secreto 2026">
-
-        <div class="form-group">
-          <label for="wishGifts">
-            🎁 1. ¿Qué regalos te gustaría recibir?
-            <span style="color:#B63E48">*</span>
-          </label>
-          <p class="helper">
-            Campo obligatorio. Incluye varias opciones, marcas,
-            modelos, colores, tallas o ejemplos.
-          </p>
-          <textarea class="input" id="wishGifts"
-            name="Regalos deseados" required
-            placeholder="Ejemplo: una cartera beige, un perfume floral, una agenda..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="wishInterests">
-            🌟 2. ¿Qué cosas te gustan o cuáles son tus intereses?
-          </label>
-          <p class="helper">
-            Tecnología, libros, maquillaje, deporte, cocina,
-            decoración, ropa, accesorios, videojuegos, etc.
-          </p>
-          <textarea class="input" id="wishInterests"
-            name="Gustos e intereses"
-            placeholder="Cuéntanos un poquito sobre tus gustos..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="wishAvoid">
-            🚫 3. ¿Hay algo que definitivamente NO te gustaría recibir?
-          </label>
-          <textarea class="input" id="wishAvoid"
-            name="Regalos que no deseo"
-            placeholder="Ejemplo: no me gustan los perfumes fuertes..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="wishExtra">
-            💌 4. ¿Alguna indicación adicional?
-          </label>
-          <textarea class="input" id="wishExtra"
-            name="Indicaciones adicionales"
-            placeholder="Cualquier otra pista que quieras compartir..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-gold" id="submitWishBtn">
-          Enviar mis deseos
-        </button>
-
-        <div class="status" id="wishStatus" role="alert"></div>
-
-        <p class="helper" style="text-align:center;margin-top:14px">
-          🔒 Tus respuestas se enviarán a la organización
-          para preparar la dinámica.
-        </p>
-      </form>
-    </div>
-
-    <div class="confirmation" id="wishConfirmation" aria-live="polite">
-      <div class="confirmation-icon">🎄 🎁 ✨</div>
-      <h3>Tus deseos han sido recibidos</h3>
-      <p>
-        Tu lista llegó correctamente a los elfos de la organización.
-        Ahora tu amigo secreto tendrá las pistas necesarias
-        para preparar una sorpresa especial.
-      </p>
-      <div class="info-note">
-        ❤️ ¡Gracias por participar! Recuerda guardar el secreto.
-      </div>
-      <button class="btn" id="registerAgainBtn">
-        VOLVER A LA NAVEGACIÓN
-      </button>
-    </div>
-  </section>
-
-  <!-- =========================================
-       PANEL 3: VER DESEOS DEL AMIGO SECRETO
-       ========================================= -->
-  <section class="panel" id="panel-view">
-    <div class="panel-heading">
-      <h2>Consulta los deseos de tu amigo</h2>
-      <p>
-        Descubre qué le gustaría recibir a tu amigo secreto.
-        ¡Así podrás preparar una sorpresa inolvidable!
-      </p>
-      <div class="gold-line">✦</div>
-    </div>
-
-    <div class="form-group">
-      <label for="viewName">🎄 Selecciona tu nombre</label>
-      <select class="input participant-select" id="viewName">
-        <option value="">Selecciona tu nombre...</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="viewPin">🔐 Ingresa tu PIN de 4 dígitos</label>
-      <input class="input pin-input" type="password"
-        id="viewPin" inputmode="numeric" maxlength="4"
-        autocomplete="off" placeholder="••••">
-    </div>
-
-    <button class="btn" id="viewBtn">
-      Ver deseos de mi amigo
-    </button>
-
-    <div class="status" id="viewStatus" role="alert"></div>
-
-    <div class="wish-display" id="friendWish" aria-live="polite">
-      <div class="result-eyebrow">PISTAS PARA TU REGALO</div>
-      <h3 id="wishFriendTitle"></h3>
-      <div class="wish-content" id="wishFriendContent"></div>
-    </div>
-  </section>
-
-</section>
-
-<!-- PANEL ORGANIZADORA -->
-<footer>Amigo Secreto · 2026</footer>
-
-<section class="admin-area" id="adminLogin">
-  <h3>Panel de organización</h3>
-  <p>Acceso reservado para la organizadora.</p>
-  <div class="form-group">
-    <label for="adminPassword">Contraseña maestra</label>
-    <input class="input" type="password" id="adminPassword"
-      autocomplete="off" placeholder="Ingresa tu contraseña">
+    <button type="button" class="org-btn" id="organizerLink">Organización</button>
   </div>
-  <button class="btn btn-gold" id="adminLoginBtn">
-    ACCEDER AL PANEL
-  </button>
-  <div class="status" id="adminStatus"></div>
-</section>
+</header>
 
-<section class="admin-area" id="adminPanel">
-  <h3>PIN de participantes</h3>
-  <p>
-    Esta sección muestra únicamente nombres y PIN.
-    No muestra las asignaciones del sorteo.
-  </p>
-  <div id="adminList"></div>
-  <button class="btn btn-outline" id="adminLogout" style="margin-top:15px">
-    CERRAR SESIÓN
-  </button>
-</section>
+<main class="container">
+  <section class="banner">
+    <div class="banner-copy">
+      <h1>Intercambio de Navidad 2026</h1>
+      <p>Consulta a quién te tocó regalar, registra tus opciones de regalo y revisa las pistas de tu amigo secreto con tu PIN personal.</p>
+    </div>
+    <div class="budget-pill">
+      <span>Monto referencial</span>
+      <strong>S/ 100.00</strong>
+    </div>
+  </section>
 
+  <nav class="nav-pills" aria-label="Navegación principal">
+    <button type="button" class="nav-pill active" data-tab="discover" aria-selected="true">1. Descubrir amigo</button>
+    <button type="button" class="nav-pill" data-tab="register" aria-selected="false">2. Mis deseos</button>
+    <button type="button" class="nav-pill" data-tab="view" aria-selected="false">3. Sus deseos</button>
+  </nav>
+
+  <section class="card">
+    <!-- =========================================
+         PESTAÑA 1: DESCUBRIR AMIGO
+         ========================================= -->
+    <section class="panel active" id="panel-discover">
+      <div class="panel-header">
+        <h2>¿Quién es tu amigo secreto?</h2>
+        <p>Selecciona tu nombre e ingresa el PIN de 4 dígitos que recibiste por interno.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="discoverName">Tu nombre</label>
+          <select class="control participant-select" id="discoverName">
+            <option value="">Selecciona tu nombre...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="discoverPin">PIN personal (4 dígitos)</label>
+          <input class="control pin-control" type="password" id="discoverPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="discoverBtn">Ver mi amigo secreto</button>
+      <div class="alert" id="discoverStatus" role="alert"></div>
+
+      <div class="reveal-box" id="discoverResult" aria-live="polite">
+        <span class="reveal-tag">Te tocó regalar a</span>
+        <div class="reveal-person" id="discoverFriend"></div>
+        <p class="reveal-sub">Recuerda que el presupuesto referencial es de <strong>S/ 100</strong>. Mantén el secreto hasta el intercambio.</p>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PESTAÑA 2: MIS DESEOS
+         ========================================= -->
+    <section class="panel" id="panel-register">
+      <div class="panel-header">
+        <h2>Registra tu lista de deseos</h2>
+        <p>Valida tu PIN para anotar qué te gustaría recibir dentro del presupuesto referencial de <strong>S/ 100</strong>.</p>
+      </div>
+
+      <div id="registerAuth">
+        <div class="grid-2">
+          <div class="field">
+            <label for="registerName">Tu nombre</label>
+            <select class="control participant-select" id="registerName">
+              <option value="">Selecciona tu nombre...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="registerPin">PIN personal (4 dígitos)</label>
+            <input class="control pin-control" type="password" id="registerPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+          </div>
+        </div>
+        <button type="button" class="btn-gold" id="unlockRegisterBtn">Validar identidad y abrir formulario</button>
+        <div class="alert" id="registerStatus" role="alert"></div>
+      </div>
+
+      <div class="unlocked-area" id="registerFormArea">
+        <div class="identity-bar">
+          <span id="fixedParticipantName"></span>
+          <span class="badge-ok">Identidad verificada</span>
+        </div>
+
+        <div class="notice-box">
+          <strong>Presupuesto referencial: S/ 100.</strong> Incluye 2 o 3 alternativas concretas (talla, color, modelo o marca) para facilitar la elección de tu amigo secreto.
+        </div>
+
+        <form id="wishForm">
+          <input type="hidden" name="Nombre" id="wishName">
+          <input type="hidden" name="_subject" value="Lista de Deseos - Amigo Secreto 2026">
+
+          <div class="field">
+            <label for="wishGifts">¿Qué regalos te gustaría recibir? <span class="req">*</span></label>
+            <textarea class="control" id="wishGifts" name="Regalos deseados" required placeholder="Ej.: Polera negra talla M, audífonos inalámbricos, perfume floral..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="wishInterests">¿Qué cosas te gustan o cuáles son tus intereses?</label>
+            <textarea class="control" id="wishInterests" name="Gustos e intereses" placeholder="Ej.: Lectura, café, accesorios de escritorio, deporte, tecnología..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="wishAvoid">¿Hay algo que prefieras evitar o tengas alergia?</label>
+            <textarea class="control" id="wishAvoid" name="Regalos que no deseo" placeholder="Ej.: Chocolates con maní, perfumes muy dulces, colores neón..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="wishExtra">Alguna indicación adicional (opcional)</label>
+            <textarea class="control" id="wishExtra" name="Indicaciones adicionales" placeholder="Cualquier detalle extra que ayude a acertar con tu regalo."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitWishBtn">Guardar y enviar mi lista</button>
+          <div class="alert" id="wishStatus" role="alert"></div>
+        </form>
+      </div>
+
+      <div class="done-box" id="wishConfirmation" aria-live="polite">
+        <h3>Lista de deseos registrada</h3>
+        <p>Tus preferencias se enviaron correctamente y quedarán disponibles para tu amigo secreto.</p>
+        <button type="button" class="btn-secondary" id="registerAgainBtn">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PESTAÑA 3: SUS DESEOS
+         ========================================= -->
+    <section class="panel" id="panel-view">
+      <div class="panel-header">
+        <h2>Deseos de tu amigo secreto</h2>
+        <p>Ingresa tu nombre y PIN para revisar qué opciones pidió la persona a la que le vas a regalar.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="viewName">Tu nombre</label>
+          <select class="control participant-select" id="viewName">
+            <option value="">Selecciona tu nombre...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="viewPin">PIN personal (4 dígitos)</label>
+          <input class="control pin-control" type="password" id="viewPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="viewBtn">Consultar deseos de mi amigo</button>
+      <div class="alert" id="viewStatus" role="alert"></div>
+
+      <div class="wishes-card" id="friendWish" aria-live="polite">
+        <div class="wishes-head">
+          <h3 id="wishFriendTitle"></h3>
+          <span class="reveal-tag">Presupuesto: S/ 100</span>
+        </div>
+        <div class="wishes-body" id="wishFriendContent"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- PANEL ORGANIZADORA -->
+  <section class="admin-box" id="adminLogin">
+    <h3 style="margin:0 0 6px;font-size:16px;color:var(--royal-deep)">Acceso de organización</h3>
+    <p class="hint" style="margin-bottom:14px">Ingresa la clave maestra para copiar los PIN individuales.</p>
+    <div class="field">
+      <input class="control" type="password" id="adminPassword" placeholder="Contraseña de organizadora" autocomplete="off">
+    </div>
+    <button type="button" class="btn-primary" id="adminLoginBtn">Entrar</button>
+    <div class="alert" id="adminStatus"></div>
+  </section>
+
+  <section class="admin-box" id="adminPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;font-size:16px;color:var(--royal-deep)">PIN de participantes</h3>
+      <button type="button" class="org-btn" id="adminLogout">Cerrar</button>
+    </div>
+    <p class="hint" style="margin-bottom:12px">Muestra únicamente nombres y PIN personales (sin revelar asignaciones).</p>
+    <div id="adminList"></div>
+  </section>
+
+  <footer>Amigo Secreto · 2026</footer>
 </main>
 
 <script>
 /* =====================================================
-   1. CONFIGURACIÓN PERSONALIZABLE
+   1. CONFIGURACIÓN DE ENLACES Y CLAVE
    ===================================================== */
 
-// Reemplaza este enlace si obtienes el URL terminado en "output=csv" desde Google Sheets (Archivo > Compartir > Publicar en la web > .csv).
-const GOOGLE_SHEET_CSV_URL = "https://drive.google.com/file/d/1aCCg8v05NHpyLcFyPUv7bE8XrztT1GPg/view?usp=sharing";
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1aCCg8v05NHpyLcFyPUv7bE8XrztT1GPg/export?format=csv";
 
-// Endpoint real de Formspree conectado.
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xnpvnpjn";
 
-// Contraseña del panel de organizadora.
 const ADMIN_PASS = "yanet2026";
 
 /* =====================================================
-   2. PARTICIPANTES Y SORTEO ORIGINAL
-   NO MODIFICAR ESTA CADENA
+   2. PARTICIPANTES Y SORTEO ORIGINAL (INTACTO)
    ===================================================== */
 
 const PARTICIPANTES = [
@@ -390,10 +801,7 @@ function decodificarDatos(base64) {
     atob(base64),
     character => character.charCodeAt(0)
   );
-
-  return JSON.parse(
-    new TextDecoder("utf-8").decode(bytes)
-  );
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
 }
 
 const DATOS = decodificarDatos(DATOS_CODIFICADOS);
@@ -448,7 +856,7 @@ function validarSorteo() {
 validarSorteo();
 
 /* =====================================================
-   4. UTILIDADES
+   4. UTILIDADES Y NAVEGACIÓN
    ===================================================== */
 
 const $ = id => document.getElementById(id);
@@ -456,33 +864,26 @@ const $ = id => document.getElementById(id);
 function mostrarEstado(id, mensaje, tipo = "error") {
   const elemento = $(id);
   elemento.textContent = mensaje;
-  elemento.className = "status " + tipo;
+  elemento.className = "alert " + tipo;
 }
 
 function ocultarEstado(id) {
   const elemento = $(id);
   elemento.textContent = "";
-  elemento.className = "status";
+  elemento.className = "alert";
 }
 
 function validarIdentidad(nombre, pin) {
   if (!nombre) {
-    return {ok:false, mensaje:"Por favor, selecciona tu nombre."};
+    return { ok: false, mensaje: "Selecciona tu nombre primero." };
   }
-
   if (!/^\d{4}$/.test(pin)) {
-    return {ok:false, mensaje:"Ingresa tu PIN completo de 4 dígitos."};
+    return { ok: false, mensaje: "Ingresa tu PIN completo de 4 dígitos." };
   }
-
   if (PINES[nombre] !== pin) {
-    return {ok:false, mensaje:"PIN incorrecto. Verifica tu código personal."};
+    return { ok: false, mensaje: "PIN incorrecto. Verifica tu código personal." };
   }
-
-  return {ok:true};
-}
-
-function limpiarPin(id) {
-  $(id).value = $(id).value.replace(/\D/g,"").slice(0,4);
+  return { ok: true };
 }
 
 document.querySelectorAll(".participant-select").forEach(select => {
@@ -494,34 +895,31 @@ document.querySelectorAll(".participant-select").forEach(select => {
   });
 });
 
-document.querySelectorAll(".pin-input").forEach(input => {
+document.querySelectorAll(".pin-control").forEach(input => {
   input.addEventListener("input", () => {
-    input.value = input.value.replace(/\D/g,"").slice(0,4);
+    input.value = input.value.replace(/\D/g, "").slice(0, 4);
   });
 });
 
-/* =====================================================
-   5. NAVEGACIÓN POR PESTAÑAS
-   ===================================================== */
-
-const tabs = document.querySelectorAll(".tab");
+const tabs = document.querySelectorAll(".nav-pill");
 const panels = document.querySelectorAll(".panel");
-
 let solicitudDeseosId = 0;
+let participanteAutenticado = null;
 
 function cambiarPanel(nombre) {
   solicitudDeseosId++;
 
   tabs.forEach(tab => {
     const activo = tab.dataset.tab === nombre;
-    tab.classList.toggle("active",activo);
-    tab.setAttribute("aria-selected",String(activo));
+    tab.classList.toggle("active", activo);
+    tab.setAttribute("aria-selected", String(activo));
   });
 
   panels.forEach(panel => {
-    panel.classList.toggle("active",panel.id === "panel-" + nombre);
+    panel.classList.toggle("active", panel.id === "panel-" + nombre);
   });
 
+  // Limpieza automática de campos y PIN al cambiar de pestaña
   $("discoverName").value = "";
   $("discoverPin").value = "";
   $("discoverResult").classList.remove("show");
@@ -542,7 +940,7 @@ function cambiarPanel(nombre) {
   $("viewName").value = "";
   $("viewPin").value = "";
   $("viewBtn").disabled = false;
-  $("viewBtn").textContent = "Ver deseos de mi amigo";
+  $("viewBtn").textContent = "Consultar deseos de mi amigo";
   $("friendWish").classList.remove("show");
   $("wishFriendTitle").textContent = "";
   $("wishFriendContent").replaceChildren();
@@ -551,7 +949,7 @@ function cambiarPanel(nombre) {
   $("adminLogin").classList.remove("show");
   $("adminPanel").classList.remove("show");
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 tabs.forEach(tab => {
@@ -559,13 +957,7 @@ tabs.forEach(tab => {
 });
 
 /* =====================================================
-   7. CONFETI DORADO
-   ===================================================== */
-
-function lanzarConfeti() { /* Animaciones decorativas desactivadas. */ }
-
-/* =====================================================
-   8. BOTÓN 1: DESCUBRIR AMIGO SECRETO
+   5. PESTAÑA 1: DESCUBRIR AMIGO SECRETO
    ===================================================== */
 
 function descubrirAmigo() {
@@ -574,60 +966,46 @@ function descubrirAmigo() {
 
   const nombre = $("discoverName").value;
   const pin = $("discoverPin").value.trim();
-
-  const validacion = validarIdentidad(nombre,pin);
+  const validacion = validarIdentidad(nombre, pin);
 
   if (!validacion.ok) {
-    mostrarEstado("discoverStatus",validacion.mensaje);
+    mostrarEstado("discoverStatus", validacion.mensaje);
     return;
   }
 
   $("discoverFriend").textContent = ASIGNACIONES[nombre];
-
-  void $("discoverResult").offsetWidth;
   $("discoverResult").classList.add("show");
-
-  lanzarConfeti();
 }
 
-$("discoverBtn").addEventListener("click",descubrirAmigo);
-
-$("discoverPin").addEventListener("keydown",event => {
+$("discoverBtn").addEventListener("click", descubrirAmigo);
+$("discoverPin").addEventListener("keydown", event => {
   if (event.key === "Enter") descubrirAmigo();
 });
-
-$("discoverName").addEventListener("change",() => {
+$("discoverName").addEventListener("change", () => {
   $("discoverPin").value = "";
   $("discoverResult").classList.remove("show");
   ocultarEstado("discoverStatus");
 });
 
 /* =====================================================
-   9. BOTÓN 2: DESBLOQUEAR FORMULARIO DE DESEOS
+   6. PESTAÑA 2: DESBLOQUEAR Y ENVIAR DESEOS (FORMSPREE)
    ===================================================== */
-
-let participanteAutenticado = null;
 
 function desbloquearFormulario() {
   ocultarEstado("registerStatus");
 
   const nombre = $("registerName").value;
   const pin = $("registerPin").value.trim();
-
-  const validacion = validarIdentidad(nombre,pin);
+  const validacion = validarIdentidad(nombre, pin);
 
   if (!validacion.ok) {
     participanteAutenticado = null;
-    mostrarEstado(
-      "registerStatus",
-      validacion.ok ? "" : "PIN incorrecto. Solo tú puedes registrar tus deseos."
-    );
+    mostrarEstado("registerStatus", validacion.mensaje);
     return;
   }
 
   participanteAutenticado = nombre;
-
-  $("fixedParticipantName").textContent = "👤 " + nombre;
+  $("fixedParticipantName").textContent = nombre;
   $("wishName").value = nombre;
 
   $("registerAuth").classList.add("hidden");
@@ -635,40 +1013,30 @@ function desbloquearFormulario() {
 
   $("wishForm").reset();
   $("wishName").value = nombre;
-
-  $("wishStatus").className = "status";
-  $("wishStatus").textContent = "";
+  ocultarEstado("wishStatus");
 
   $("wishForm").classList.remove("hidden");
   $("wishConfirmation").classList.remove("show");
-  lanzarConfeti();
 }
 
-$("unlockRegisterBtn").addEventListener("click",desbloquearFormulario);
-
-$("registerPin").addEventListener("keydown",event => {
+$("unlockRegisterBtn").addEventListener("click", desbloquearFormulario);
+$("registerPin").addEventListener("keydown", event => {
   if (event.key === "Enter") desbloquearFormulario();
 });
-
-$("registerName").addEventListener("change",() => {
+$("registerName").addEventListener("change", () => {
   $("registerPin").value = "";
   participanteAutenticado = null;
   ocultarEstado("registerStatus");
 });
 
-/* =====================================================
-   10. ENVÍO DEL FORMULARIO A FORMSPREE
-   ===================================================== */
-
 const formulario = $("wishForm");
 const submitWishBtn = $("submitWishBtn");
 
-formulario.addEventListener("submit",async event => {
+formulario.addEventListener("submit", async event => {
   event.preventDefault();
   ocultarEstado("wishStatus");
 
-  if (!participanteAutenticado ||
-      $("wishName").value !== participanteAutenticado) {
+  if (!participanteAutenticado || $("wishName").value !== participanteAutenticado) {
     mostrarEstado(
       "wishStatus",
       "No se pudo validar tu identidad. Vuelve a ingresar tu PIN."
@@ -682,7 +1050,7 @@ formulario.addEventListener("submit",async event => {
   ) {
     mostrarEstado(
       "wishStatus",
-      "La organización todavía no ha configurado el formulario de recepción. Inténtalo más tarde."
+      "La organización todavía no ha configurado el formulario de recepción."
     );
     return;
   }
@@ -690,13 +1058,13 @@ formulario.addEventListener("submit",async event => {
   if (!formulario.reportValidity()) return;
 
   submitWishBtn.disabled = true;
-  submitWishBtn.textContent = "ENVIANDO TUS DESEOS... ✨";
+  submitWishBtn.textContent = "Guardando tu lista...";
 
   try {
-    const response = await fetch(FORMSPREE_ENDPOINT,{
-      method:"POST",
-      body:new FormData(formulario),
-      headers:{"Accept":"application/json"}
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      body: new FormData(formulario),
+      headers: { "Accept": "application/json" }
     });
 
     const data = await response.json().catch(() => ({}));
@@ -705,17 +1073,13 @@ formulario.addEventListener("submit",async event => {
       const detalle = Array.isArray(data.errors)
         ? data.errors.map(item => item.message).join(" ")
         : "";
-
       throw new Error(detalle || "No se pudo registrar la respuesta.");
     }
 
     formulario.classList.add("hidden");
     $("registerFormArea").classList.remove("show");
     $("wishConfirmation").classList.add("show");
-
-    lanzarConfeti();
-
-  } catch(error) {
+  } catch (error) {
     mostrarEstado(
       "wishStatus",
       "No pudimos enviar tu lista. Comprueba tu conexión e inténtalo nuevamente. " +
@@ -723,25 +1087,16 @@ formulario.addEventListener("submit",async event => {
     );
   } finally {
     submitWishBtn.disabled = false;
-    submitWishBtn.textContent = "Enviar mis deseos";
+    submitWishBtn.textContent = "Guardar y enviar mi lista";
   }
 });
 
-$("registerAgainBtn").addEventListener("click",() => {
-  $("registerAuth").classList.remove("hidden");
-  $("registerFormArea").classList.remove("show");
-  $("wishConfirmation").classList.remove("show");
-
-  $("registerName").value = "";
-  $("registerPin").value = "";
-  formulario.reset();
-  participanteAutenticado = null;
-
+$("registerAgainBtn").addEventListener("click", () => {
   cambiarPanel("discover");
 });
 
 /* =====================================================
-   11. BOTÓN 3: VER DESEOS DEL AMIGO SECRETO
+   7. PESTAÑA 3: VER DESEOS DEL AMIGO SECRETO (GOOGLE SHEETS)
    ===================================================== */
 
 function parsearCSV(texto) {
@@ -813,25 +1168,27 @@ function obtenerIndiceColumna(encabezados, nombresPosibles) {
   return -1;
 }
 
-function mostrarCamposDeseos(amigo, registro) {
+function mostrarCamposDeseos(registro) {
   const contenedor = $("wishFriendContent");
   contenedor.replaceChildren();
 
   const campos = [
-    ["🎁 Regalos deseados", registro.regalos],
-    ["🌟 Gustos e intereses", registro.gustos],
-    ["🚫 Regalos que no deseo", registro.noDeseados],
-    ["💌 Indicaciones adicionales", registro.adicionales]
+    ["Regalos deseados", registro.regalos],
+    ["Gustos e intereses", registro.gustos],
+    ["Regalos que prefiere evitar", registro.noDeseados],
+    ["Indicaciones adicionales", registro.adicionales]
   ];
 
   campos.forEach(([titulo, respuesta]) => {
-    const bloque = document.createElement("section");
-    bloque.className = "wish-field";
+    const bloque = document.createElement("div");
+    bloque.className = "wish-row";
 
-    const encabezado = document.createElement("h4");
+    const encabezado = document.createElement("div");
+    encabezado.className = "wish-label";
     encabezado.textContent = titulo;
 
     const texto = document.createElement("p");
+    texto.className = "wish-val";
     texto.textContent = respuesta && respuesta.trim()
       ? respuesta.trim()
       : "No especificó una respuesta.";
@@ -841,6 +1198,24 @@ function mostrarCamposDeseos(amigo, registro) {
   });
 }
 
+function mostrarMensajeSinDeseos(amigo) {
+  const mensajeAmigable =
+    "Tu amigo secreto aún no ha registrado qué le gustaría de regalo. Vuelve a revisar más tarde.";
+
+  mostrarEstado("viewStatus", mensajeAmigable, "success");
+
+  const contenedor = $("wishFriendContent");
+  contenedor.replaceChildren();
+
+  const parrafo = document.createElement("p");
+  parrafo.className = "empty-state";
+  parrafo.textContent =
+    `${amigo} todavía no ha completado su lista de deseos. Apenas la registre en la pestaña "2. Mis deseos", sus opciones aparecerán aquí automáticamente.`;
+
+  contenedor.appendChild(parrafo);
+  $("friendWish").classList.add("show");
+}
+
 async function verDeseosAmigo() {
   ocultarEstado("viewStatus");
   $("friendWish").classList.remove("show");
@@ -848,22 +1223,21 @@ async function verDeseosAmigo() {
 
   const nombre = $("viewName").value;
   const pin = $("viewPin").value.trim();
-
-  const validacion = validarIdentidad(nombre,pin);
+  const validacion = validarIdentidad(nombre, pin);
 
   if (!validacion.ok) {
-    mostrarEstado("viewStatus",validacion.mensaje);
+    mostrarEstado("viewStatus", validacion.mensaje);
     return;
   }
 
   if (
     !GOOGLE_SHEET_CSV_URL ||
     GOOGLE_SHEET_CSV_URL === "PEGA_AQUI_TU_ENLACE_CSV" ||
-    !/^https:\/\/(docs|drive)\.google\.com\//i.test(GOOGLE_SHEET_CSV_URL)
+    !/^https:\/\/docs\.google\.com\//i.test(GOOGLE_SHEET_CSV_URL)
   ) {
     mostrarEstado(
       "viewStatus",
-      "La organización todavía no ha configurado el enlace CSV público de Google Sheets."
+      "La organización todavía no ha configurado el enlace CSV de Google Sheets."
     );
     return;
   }
@@ -873,10 +1247,10 @@ async function verDeseosAmigo() {
   const boton = $("viewBtn");
   const textoOriginal = boton.textContent;
 
-  $("wishFriendTitle").textContent = "💝 Deseos de " + amigo;
-  mostrarEstado("viewStatus","Consultando lista de deseos...","loading");
+  $("wishFriendTitle").textContent = "Lista de " + amigo;
+  mostrarEstado("viewStatus", "Consultando lista de deseos...", "loading");
   boton.disabled = true;
-  boton.textContent = "CONSULTANDO...";
+  boton.textContent = "Consultando...";
 
   try {
     const separador = GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?";
@@ -897,16 +1271,17 @@ async function verDeseosAmigo() {
       csv.trim().startsWith("<!DOCTYPE html") ||
       csv.trim().startsWith("<html")
     ) {
-      throw new Error("La hoja no está publicada como CSV público. Revisa la opción «Publicar en la web».");
+      throw new Error(
+        "La hoja no está accesible como CSV público. Verifica que esté compartida como «Cualquier persona con el enlace (Lector)»."
+      );
     }
 
     const filas = parsearCSV(csv);
 
+    if (solicitudActual !== solicitudDeseosId) return;
+
     if (filas.length < 2) {
-      mostrarEstado("viewStatus","Tu amigo secreto todavía no ha registrado sus deseos.","success");
-      $("wishFriendContent").innerHTML =
-        '<p class="empty-wish">🎁 Todavía no hay una lista de deseos disponible. ¡Puedes elegir una sorpresa pensando en sus gustos!</p>';
-      $("friendWish").classList.add("show");
+      mostrarMensajeSinDeseos(amigo);
       return;
     }
 
@@ -923,12 +1298,13 @@ async function verDeseosAmigo() {
     };
 
     if (columnas.nombre === -1) {
-      throw new Error("No se encontró la columna «Nombre» en el CSV. Verifica los encabezados de Google Sheets.");
+      throw new Error("No se encontró la columna «Nombre» en la hoja de Google Sheets.");
     }
 
     const nombreBuscado = amigo.trim().toLocaleLowerCase("es");
     let ultimoRegistro = null;
 
+    // Recorre todas las filas y conserva la última registrada por el amigo secreto
     for (let i = 1; i < filas.length; i++) {
       const fila = filas[i];
       const nombreFila = String(fila[columnas.nombre] || "")
@@ -936,9 +1312,7 @@ async function verDeseosAmigo() {
         .toLocaleLowerCase("es");
 
       if (nombreFila === nombreBuscado) {
-        const valor = indice =>
-          indice >= 0 ? String(fila[indice] || "") : "";
-
+        const valor = indice => (indice >= 0 ? String(fila[indice] || "") : "");
         ultimoRegistro = {
           regalos: valor(columnas.regalos),
           gustos: valor(columnas.gustos),
@@ -948,49 +1322,27 @@ async function verDeseosAmigo() {
       }
     }
 
-    if (solicitudActual !== solicitudDeseosId) return;
-
     if (!ultimoRegistro) {
-      mostrarEstado(
-        "viewStatus",
-        "Tu amigo secreto todavía no ha registrado sus deseos.",
-        "success"
-      );
-      const mensaje = document.createElement("p");
-      mensaje.className = "empty-wish";
-      mensaje.textContent =
-        "🎁 Aún no encontramos una lista registrada para esta persona. ¡Puedes elegir una sorpresa pensando en sus gustos!";
-      $("wishFriendContent").appendChild(mensaje);
-    } else {
-      const hayContenido = Object.values(ultimoRegistro)
-        .some(valor => valor.trim() !== "");
-
-      if (!hayContenido) {
-        mostrarEstado(
-          "viewStatus",
-          "Tu amigo secreto todavía no ha registrado sus deseos.",
-          "success"
-        );
-        const mensaje = document.createElement("p");
-        mensaje.className = "empty-wish";
-        mensaje.textContent =
-          "🎁 Su registro todavía está vacío. Intenta consultarlo más adelante.";
-        $("wishFriendContent").appendChild(mensaje);
-      } else {
-        mostrarCamposDeseos(amigo, ultimoRegistro);
-        ocultarEstado("viewStatus");
-      }
+      mostrarMensajeSinDeseos(amigo);
+      return;
     }
 
-    $("friendWish").classList.add("show");
-    lanzarConfeti();
+    const hayContenido = Object.values(ultimoRegistro).some(valor => valor.trim() !== "");
 
+    if (!hayContenido) {
+      mostrarMensajeSinDeseos(amigo);
+      return;
+    }
+
+    mostrarCamposDeseos(ultimoRegistro);
+    ocultarEstado("viewStatus");
+    $("friendWish").classList.add("show");
   } catch (error) {
     if (solicitudActual !== solicitudDeseosId) return;
     mostrarEstado(
       "viewStatus",
       "No pudimos consultar la lista de deseos. " +
-      (error.message || "Verifica tu conexión y el enlace CSV.")
+      (error.message || "Verifica tu conexión y los permisos de la hoja.")
     );
   } finally {
     if (solicitudActual === solicitudDeseosId) {
@@ -1000,17 +1352,15 @@ async function verDeseosAmigo() {
   }
 }
 
-$("viewBtn").addEventListener("click",verDeseosAmigo);
-
-$("viewPin").addEventListener("keydown",event => {
+$("viewBtn").addEventListener("click", verDeseosAmigo);
+$("viewPin").addEventListener("keydown", event => {
   if (event.key === "Enter") verDeseosAmigo();
 });
-
-$("viewName").addEventListener("change",() => {
+$("viewName").addEventListener("change", () => {
   solicitudDeseosId++;
   $("viewPin").value = "";
   $("viewBtn").disabled = false;
-  $("viewBtn").textContent = "Ver deseos de mi amigo";
+  $("viewBtn").textContent = "Consultar deseos de mi amigo";
   $("friendWish").classList.remove("show");
   $("wishFriendTitle").textContent = "";
   $("wishFriendContent").replaceChildren();
@@ -1018,37 +1368,33 @@ $("viewName").addEventListener("change",() => {
 });
 
 /* =====================================================
-   12. PANEL DE ORGANIZADORA
-   SOLO NOMBRES Y PIN
+   8. PANEL DE ORGANIZACIÓN (SOLO NOMBRES Y PIN)
    ===================================================== */
 
-$("organizerLink").addEventListener("click",() => {
+$("organizerLink").addEventListener("click", () => {
   $("adminPanel").classList.remove("show");
   $("adminLogin").classList.toggle("show");
   $("adminPassword").value = "";
   ocultarEstado("adminStatus");
-  $("adminLogin").scrollIntoView({behavior:"smooth",block:"center"});
+  $("adminLogin").scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 function ingresarOrganizadora() {
   ocultarEstado("adminStatus");
 
   if ($("adminPassword").value !== ADMIN_PASS) {
-    mostrarEstado("adminStatus","Contraseña incorrecta.");
+    mostrarEstado("adminStatus", "Contraseña incorrecta.");
     return;
   }
 
   $("adminLogin").classList.remove("show");
   $("adminPanel").classList.add("show");
-
   cargarPanelAdmin();
-
-  $("adminPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-$("adminLoginBtn").addEventListener("click",ingresarOrganizadora);
-
-$("adminPassword").addEventListener("keydown",event => {
+$("adminLoginBtn").addEventListener("click", ingresarOrganizadora);
+$("adminPassword").addEventListener("keydown", event => {
   if (event.key === "Enter") ingresarOrganizadora();
 });
 
@@ -1058,59 +1404,54 @@ function cargarPanelAdmin() {
 
   PARTICIPANTES.forEach(nombre => {
     const item = document.createElement("div");
-    item.className = "admin-item";
+    item.className = "admin-row";
 
     const info = document.createElement("div");
 
-    const name = document.createElement("div");
-    name.className = "admin-name";
+    const name = document.createElement("strong");
     name.textContent = nombre;
 
     const pin = document.createElement("span");
-    pin.className = "admin-pin";
     pin.textContent = "PIN: " + PINES[nombre];
 
-    info.append(name,pin);
+    info.append(name, pin);
 
     const button = document.createElement("button");
-    button.className = "copy-btn";
-    button.textContent = "COPIAR WHATSAPP";
+    button.type = "button";
+    button.className = "btn-copy";
+    button.textContent = "Copiar WhatsApp";
 
-    button.addEventListener("click",async () => {
+    button.addEventListener("click", async () => {
       const mensaje =
         `¡Hola ${nombre}! 🎄✨\n\n` +
-        `Este es tu código personal para participar en el Amigo Secreto 2026:\n\n` +
+        `Este es tu código personal para participar en el Amigo Secreto 2026 (presupuesto referencial: S/ 100):\n\n` +
         `🔐 TU PIN: ${PINES[nombre]}\n\n` +
         `Ingresa a este enlace:\n` +
         `https://gloriaconin-create.github.io/amigo-secreto/\n\n` +
         `Selecciona tu nombre y utiliza tu PIN para acceder a las tres secciones.\n\n` +
-        `🤫 No compartas tu código con nadie.\n\n¡Mucha suerte! 🎁❤️`;
+        `🤫 No compartas tu código con nadie.\n\n¡Mucha suerte! 🎁`;
 
       try {
         await navigator.clipboard.writeText(mensaje);
-        button.textContent = "¡COPIADO! ✓";
-        setTimeout(() => button.textContent = "COPIAR WHATSAPP",2200);
+        button.textContent = "Copiado ✓";
+        setTimeout(() => (button.textContent = "Copiar WhatsApp"), 2200);
       } catch {
-        button.textContent = "ERROR AL COPIAR";
+        button.textContent = "Error al copiar";
       }
     });
 
-    item.append(info,button);
+    item.append(info, button);
     container.appendChild(item);
   });
 }
 
-$("adminLogout").addEventListener("click",() => {
+$("adminLogout").addEventListener("click", () => {
   $("adminPanel").classList.remove("show");
   $("adminLogin").classList.remove("show");
   $("adminPassword").value = "";
   $("adminList").replaceChildren();
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-/* =====================================================
-   13. FIN
-   ===================================================== */
 </script>
 </body>
 </html>
